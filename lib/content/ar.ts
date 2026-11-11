@@ -1065,7 +1065,7 @@ const ar: Dictionary = {
         metaTitle: "الذكاء الاصطناعي للمصممين: Adobe في Claude وChatGPT",
         metaDescription:
           "الذكاء الاصطناعي للمصممين: أدوات أدوبي (Adobe) تعمل الآن داخل Claude وChatGPT، ومعاينة جديدة تتيح للوكلاء تعديل ملفات المشاريع الأصلية.",
-        ogImage: "/og/adobe-in-claude-and-chatgpt-what-it-means-for-designers-og.webp",
+        ogImage: "/og/adobe-in-claude-and-chatgpt-what-it-means-for-designers-og-ar.webp",
       },
       {
         slug: "best-event-marketing-agency-in-oman",
