@@ -19,7 +19,7 @@ Open `http://localhost:3000` — it redirects to `http://localhost:3000/en/`.
 npm run build
 ```
 
-This runs `next build` (static export, per `output: "export"` in `next.config.mjs`, scoped to production builds only — `next dev` has an unrelated false-positive with that flag on dynamic routes) followed by `next-sitemap` as a `postbuild` step, which writes `sitemap.xml` and `robots.txt` directly into `out/`. The fully static site is in `out/` — deploy that directory to any static host (Cloudflare Pages, S3 + CloudFront, Netlify, GitHub Pages, etc.) or serve it behind a CDN.
+This runs `next build` (static export, per `output: "export"` in `next.config.mjs`, scoped to production builds only — `next dev` has an unrelated false-positive with that flag on dynamic routes) which also writes `sitemap.xml` and `robots.txt` (from `app/sitemap.ts` and `app/robots.ts`). The fully static site is in `out/` — deploy that directory to any static host (Cloudflare Pages, S3 + CloudFront, Netlify, GitHub Pages, etc.) or serve it behind a CDN.
 
 Set `NEXT_PUBLIC_SITE_URL` before building if the production domain differs from the `https://glomark.om` default (used for canonical URLs, sitemap, and structured data):
 

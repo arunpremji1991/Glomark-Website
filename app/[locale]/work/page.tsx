@@ -49,7 +49,7 @@ export default async function WorkPage({
 
       <header className="border-b border-white/8 bg-ink-2/50">
         <div className="container-x py-20 lg:py-28">
-          <Reveal>
+          <Reveal above>
             <p className="eyebrow">{dict.work.eyebrow}</p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl text-cream sm:text-5xl lg:text-6xl balance">
               {dict.work.title}

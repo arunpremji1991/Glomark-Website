@@ -72,7 +72,7 @@ export default async function ClientCasePage({
 
       <header className="border-b border-white/8 bg-ink-2/50">
         <div className="container-x py-20 lg:py-28">
-          <Reveal className="flex flex-col items-start gap-10 lg:flex-row lg:items-center">
+          <Reveal above className="flex flex-col items-start gap-10 lg:flex-row lg:items-center">
             <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-2xl bg-cream/95 sm:h-48 sm:w-48">
               <ClientLogo
                 slug={client.slug}

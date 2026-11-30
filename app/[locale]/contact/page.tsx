@@ -47,7 +47,7 @@ export default async function ContactPage({
 
       <header className="border-b border-white/8 bg-ink-2/50">
         <div className="container-x py-20 lg:py-28">
-          <Reveal>
+          <Reveal above>
             <p className="eyebrow">{dict.contact.eyebrow}</p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl text-cream sm:text-5xl lg:text-6xl balance">
               {dict.contact.title}
@@ -62,7 +62,13 @@ export default async function ContactPage({
       <div className="container-x py-20 lg:py-28">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="panel rounded-2xl p-7 sm:p-9">
-            <ContactForm dict={dict} />
+            <ContactForm
+              dict={{
+                contact: dict.contact,
+                locale: dict.locale,
+                services: dict.services.map(({ slug, title }) => ({ slug, title })),
+              }}
+            />
           </Reveal>
 
           <Reveal delay={0.1} className="space-y-8">

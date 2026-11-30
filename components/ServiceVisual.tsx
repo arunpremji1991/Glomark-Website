@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SERVICE_SLUGS, type ServiceSlug } from "@/lib/site";
 
 // Higgsfield-generated abstract stills (see README) — one per service, in
@@ -10,20 +10,21 @@ export function ServiceVisual({
   alt,
   className,
   priority = false,
+  sizes,
 }: {
   slug: ServiceSlug;
   alt: string;
   className?: string;
   priority?: boolean;
+  sizes: string;
 }) {
   if (!SERVICE_SLUGS.includes(slug)) return null;
   return (
-    <Image
-      src={`/media/services/${slug}.webp`}
+    <ResponsiveImage
+      base={`/media/services/${slug}`}
       alt={alt}
-      fill
       priority={priority}
-      sizes="(min-width: 1024px) 25vw, 50vw"
+      sizes={sizes}
       className={`object-cover ${className ?? ""}`}
     />
   );

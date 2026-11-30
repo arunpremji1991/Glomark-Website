@@ -145,7 +145,7 @@ export default async function BlogPostPage({
           }}
         />
         <div className="container-x relative py-20 lg:py-28">
-          <Reveal>
+          <Reveal above>
             <ArticleBreadcrumbs items={breadcrumbItems} locale={locale} />
             <p className="eyebrow mt-5">{post.category}</p>
             <h1 className="mt-3 max-w-3xl font-display text-4xl text-cream sm:text-5xl lg:text-6xl balance">

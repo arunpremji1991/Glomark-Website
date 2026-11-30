@@ -1,13 +1,19 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, ServiceContent } from "@/lib/i18n";
 import { WEB3FORMS_ACCESS_KEY, GCC_COUNTRIES, OTHER_COUNTRIES, countryFlag } from "@/lib/site";
 import { SuccessModal } from "@/components/SuccessModal";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export function ContactForm({ dict }: { dict: Dictionary }) {
+export function ContactForm({
+  dict,
+}: {
+  dict: Pick<Dictionary, "contact" | "locale"> & {
+    services: Pick<ServiceContent, "slug" | "title">[];
+  };
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   // Selection is keyed by ISO code, not dial code — several countries share

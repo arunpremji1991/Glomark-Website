@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { locales, isLocale, getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -48,12 +48,11 @@ export default async function ServicesPage({
 
       <header className="relative overflow-hidden border-b border-white/8 bg-ink-2/50">
         <div className="absolute inset-0">
-          <Image
-            src="/media/services/cover.webp"
+          <ResponsiveImage
+            base="/media/services/cover"
             alt={dict.servicesPage.coverAlt}
-            fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 767px) 150vw, 100vw"
             className="object-cover"
           />
         </div>
@@ -66,7 +65,7 @@ export default async function ServicesPage({
           }}
         />
         <div className="container-x relative py-24 lg:py-32">
-          <Reveal>
+          <Reveal above>
             <p className="eyebrow">{dict.servicesPage.eyebrow}</p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl text-cream sm:text-5xl lg:text-6xl balance">
               {dict.servicesPage.title}
@@ -78,7 +77,19 @@ export default async function ServicesPage({
         </div>
       </header>
 
-      <ServiceZigzag locale={locale} dict={dict} />
+      <ServiceZigzag
+        locale={locale}
+        dict={{
+          common: dict.common,
+          services: dict.services.map(({ slug, title, tagline, summary, deliverables }) => ({
+            slug,
+            title,
+            tagline,
+            summary,
+            deliverables,
+          })),
+        }}
+      />
 
       <CtaBand locale={locale} dict={dict} />
     </>

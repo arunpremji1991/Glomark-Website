@@ -1,15 +1,16 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useScroll,
   useTransform,
   useReducedMotion,
+  useMotionValueEvent,
   type MotionValue,
 } from "framer-motion";
-import Image from "next/image";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import type { Dictionary, Locale, ServiceContent } from "@/lib/i18n";
 import { localeHref } from "@/lib/i18n";
 import { LocaleLink } from "@/components/LocaleLink";
 
@@ -26,7 +27,9 @@ export function ServicesReel({
   dict,
 }: {
   locale: Locale;
-  dict: Dictionary;
+  dict: Pick<Dictionary, "home" | "common"> & {
+    services: Pick<ServiceContent, "slug" | "title" | "tagline">[];
+  };
 }) {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -35,6 +38,15 @@ export function ServicesReel({
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
+  });
+
+  // Every slide is stacked in the same spot, so the browser would download all
+  // eight photos at once. Load only the current one and the next; keep what
+  // has already loaded.
+  const [loadUpTo, setLoadUpTo] = useState(1);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    const next = Math.floor(p * services.length) + 1;
+    setLoadUpTo((prev) => Math.max(prev, next));
   });
 
   if (reduce) {
@@ -51,12 +63,11 @@ export function ServicesReel({
               className="panel flex items-center gap-6 rounded-2xl p-6 hover:border-lime/40"
             >
               <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg">
-                <Image
-                  src={`/media/services/${service.slug}.webp`}
+                <ResponsiveImage
+                  base={`/media/services/${service.slug}`}
                   alt={`${service.title} — Glomark`}
-                  fill
-                  className="object-cover"
                   sizes="112px"
+                  className="object-cover"
                 />
               </div>
               <div>
@@ -100,6 +111,7 @@ export function ServicesReel({
             slug={service.slug}
             locale={locale}
             exploreLabel={dict.common.exploreService}
+            load={i <= loadUpTo}
           />
         ))}
 
@@ -109,7 +121,7 @@ export function ServicesReel({
   );
 }
 
-function ReelHeading({ dict }: { dict: Dictionary }) {
+function ReelHeading({ dict }: { dict: Pick<Dictionary, "home"> }) {
   return (
     <div className="pointer-events-none max-w-xl">
       <p className="eyebrow">{dict.home.servicesEyebrow}</p>
@@ -129,6 +141,7 @@ function ReelSlide({
   slug,
   locale,
   exploreLabel,
+  load,
 }: {
   index: number;
   total: number;
@@ -138,6 +151,7 @@ function ReelSlide({
   slug: string;
   locale: Locale;
   exploreLabel: string;
+  load: boolean;
 }) {
   const start = index / total;
   const end = (index + 1) / total;
@@ -168,14 +182,14 @@ function ReelSlide({
     <div aria-hidden={index !== 0} className="absolute inset-0">
       <motion.div style={{ opacity: imageOpacity }} className="absolute inset-0">
         <motion.div style={{ scale }} className="absolute inset-0">
-          <Image
-            src={`/media/services/${slug}.webp`}
-            alt=""
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            className="object-cover"
-          />
+          {load ? (
+            <ResponsiveImage
+              base={`/media/services/${slug}`}
+              alt=""
+              sizes="(max-width: 767px) 150vw, 100vw"
+              className="object-cover"
+            />
+          ) : null}
         </motion.div>
         <div
           aria-hidden

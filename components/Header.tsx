@@ -13,7 +13,7 @@ export function Header({
   dict,
 }: {
   locale: Locale;
-  dict: Dictionary;
+  dict: Pick<Dictionary, "nav">;
 }) {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -158,7 +158,7 @@ function LangToggle({
 }: {
   locale: Locale;
   otherLocale: Locale;
-  dict: Dictionary;
+  dict: Pick<Dictionary, "nav">;
   restPath: string;
 }) {
   const codes: { code: Locale; label: string }[] = [

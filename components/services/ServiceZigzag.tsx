@@ -11,6 +11,11 @@ import type { Dictionary, Locale, ServiceContent } from "@/lib/i18n";
 import { LocaleLink } from "@/components/LocaleLink";
 import { ServiceVisual } from "@/components/ServiceVisual";
 
+type ZigzagService = Pick<
+  ServiceContent,
+  "slug" | "title" | "tagline" | "summary" | "deliverables"
+>;
+
 /**
  * Alternating "zigzag" service list: image and copy swap sides row by row,
  * each row reveals from its own side on scroll with a slow parallax drift
@@ -23,7 +28,7 @@ export function ServiceZigzag({
   dict,
 }: {
   locale: Locale;
-  dict: Dictionary;
+  dict: Pick<Dictionary, "common"> & { services: ZigzagService[] };
 }) {
   const reduce = useReducedMotion();
   const listRef = useRef<HTMLDivElement>(null);
@@ -69,7 +74,7 @@ function ZigzagRow({
   exploreLabel,
   reduce,
 }: {
-  service: ServiceContent;
+  service: ZigzagService;
   index: number;
   total: number;
   locale: Locale;
@@ -111,6 +116,7 @@ function ZigzagRow({
                 slug={service.slug}
                 alt={`${service.title} — Glomark`}
                 priority={index < 2}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="scale-[1.08] transition-transform duration-700 ease-out group-hover:scale-[1.18]"
               />
             </motion.div>

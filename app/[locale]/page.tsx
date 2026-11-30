@@ -44,8 +44,15 @@ export default async function HomePage({
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <Hero locale={locale} dict={dict} />
-      <ServicesReel locale={locale} dict={dict} />
+      <Hero locale={locale} dict={{ home: dict.home, common: dict.common }} />
+      <ServicesReel
+        locale={locale}
+        dict={{
+          home: dict.home,
+          common: dict.common,
+          services: dict.services.map(({ slug, title, tagline }) => ({ slug, title, tagline })),
+        }}
+      />
       <Statement dict={dict} />
       <FeaturedWork locale={locale} dict={dict} />
       <BlogPreview locale={locale} dict={dict} />

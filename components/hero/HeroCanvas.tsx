@@ -11,9 +11,9 @@ const HeroScene = dynamic(() => import("./HeroScene"), {
 function supportsWebGL(): boolean {
   try {
     const canvas = document.createElement("canvas");
-    return !!(
-      canvas.getContext("webgl") || canvas.getContext("experimental-webgl")
-    );
+    // Refuse software rendering (no usable graphics card): drawing the scene
+    // on the processor makes the whole page sluggish.
+    return !!canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true });
   } catch {
     return false;
   }
@@ -26,7 +26,6 @@ function shouldRunWebGL(): boolean {
   if (typeof window === "undefined") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     return false;
-  if (!supportsWebGL()) return false;
 
   const nav = navigator as Navigator & {
     deviceMemory?: number;
@@ -44,7 +43,9 @@ function shouldRunWebGL(): boolean {
   const isNarrow = window.innerWidth < 768;
   if (isCoarsePointer && isNarrow) return false;
 
-  return true;
+  // Last, because creating a WebGL context is slow: phones and the other
+  // cases above never need to try.
+  return supportsWebGL();
 }
 
 /** Static, brand-true substitute for phones/low-power devices and
@@ -70,7 +71,25 @@ export function HeroCanvas({ mirrored = false }: { mirrored?: boolean }) {
   const [mode, setMode] = useState<"pending" | "webgl" | "static">("pending");
 
   useEffect(() => {
-    setMode(shouldRunWebGL() ? "webgl" : "static");
+    // Wait for the page to finish loading and go quiet before starting the 3D
+    // scene, so it never competes with the text and images.
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const start = () => setMode(shouldRunWebGL() ? "webgl" : "static");
+    const schedule = () => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(start, { timeout: 3000 });
+      } else {
+        timer = globalThis.setTimeout(start, 1200) as unknown as number;
+      }
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, []);
 
   return (

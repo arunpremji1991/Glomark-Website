@@ -1,16 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { localeHref, isRtl } from "@/lib/i18n";
 import { HeroCanvas } from "@/components/hero/HeroCanvas";
 import { GlomarkMark } from "@/components/GlomarkMark";
 
-export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const reduce = useReducedMotion();
-  const ease = [0.16, 1, 0.3, 1] as const;
-
+export function Hero({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Pick<Dictionary, "home" | "common">;
+}) {
   return (
     <section className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-ink">
       <HeroCanvas mirrored={isRtl(locale)} />
@@ -25,49 +27,36 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       />
 
       <div className="container-x relative z-10 pt-28 pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: reduce ? 0 : 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="mb-7 flex items-center gap-2.5"
-        >
+        <div className="rise mb-7 flex items-center gap-2.5">
           <GlomarkMark className="h-4 w-auto text-lime" title="" />
           <p className="eyebrow">{dict.home.heroEyebrow}</p>
-        </motion.div>
+        </div>
 
         <h1 className="max-w-4xl font-display text-[13vw] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[5.5rem] balance">
-          <motion.span
-            initial={{ opacity: 0, y: reduce ? 0 : 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease }}
-            className="block text-cream"
+          <span
+            className="rise block text-cream"
+            style={{ animationDelay: "0.08s" }}
           >
             {dict.home.heroTitleLead}
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: reduce ? 0 : 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.2, ease }}
-            className="block text-lime"
+          </span>
+          <span
+            className="rise block text-lime"
+            style={{ animationDelay: "0.2s" }}
           >
             {dict.home.heroTitleAccent}.
-          </motion.span>
+          </span>
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.34, ease }}
-          className="mt-7 max-w-xl text-lg leading-relaxed text-cream/75 pretty"
+        <p
+          className="rise mt-7 max-w-xl text-lg leading-relaxed text-cream/75 pretty"
+          style={{ animationDelay: "0.34s" }}
         >
           {dict.home.heroSub}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.46, ease }}
-          className="mt-10 flex flex-wrap items-center gap-4"
+        <div
+          className="rise mt-10 flex flex-wrap items-center gap-4"
+          style={{ animationDelay: "0.46s" }}
         >
           <Link
             href={localeHref(locale, "/contact")}
@@ -81,7 +70,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           >
             {dict.home.heroCtaSecondary}
           </Link>
-        </motion.div>
+        </div>
       </div>
 
       <div

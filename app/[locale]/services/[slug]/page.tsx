@@ -90,6 +90,7 @@ export default async function ServiceDetailPage({
             slug={service.slug}
             alt={`${service.title} — Glomark`}
             priority
+            sizes="(max-width: 767px) 150vw, 100vw"
           />
         </div>
         <div
@@ -101,7 +102,7 @@ export default async function ServiceDetailPage({
           }}
         />
         <div className="container-x relative py-20 lg:py-28">
-          <Reveal>
+          <Reveal above>
             <LocaleLink
               locale={locale}
               href="/services"

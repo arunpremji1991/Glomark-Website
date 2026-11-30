@@ -38,7 +38,7 @@ export function BlogListingHero({
         }}
       />
       <div className="container-x relative py-20 lg:py-32">
-        <Reveal className="max-w-3xl">
+        <Reveal above className="max-w-3xl">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-5 font-display text-5xl text-cream sm:text-6xl lg:text-7xl balance">
             {title}

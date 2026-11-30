@@ -137,6 +137,16 @@
 }
 
 @layer utilities {
+  /* Entrance for content visible on first load. It only moves, never fades from
+     invisible, so the text counts as painted before any JavaScript runs. */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+    }
+  }
   .balance {
     text-wrap: balance;
   }
