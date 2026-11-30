@@ -1035,6 +1035,40 @@ const en: Dictionary = {
           caption: "The event website on desktop and phone. Select the image to visit it.",
         },
       },
+      {
+        slug: "rakhyut-festival",
+        name: "Rakhyut Serb Festival 2026",
+        tagline: "The fifth edition of the festival in the Wilayat of Rakhyut, Dhofar — branded, managed and filmed by Glomark.",
+        services: ["Branding", "Events Planning", "Media Production"],
+        summary:
+          "Brand identity, event management and media production for the fifth Rakhyut Serb Festival in Dhofar.",
+        scope: [
+          "The Rakhyut Serb Festival 2026 (مهرجان صرب رخيوت) was the festival's fifth edition, running from 5 to 13 November in the Wilayat of Rakhyut, Dhofar. Dhofar Governorate organised it through the Office of the Wali of Rakhyut, in cooperation with Dhofar Municipality. His Excellency Sheikh Salim bin Mustahil Al Mashani, Adviser at the Diwan of Royal Court, was patron of the opening, and His Excellency Dr Ahmed bin Mohsin Al Ghassani, Chairman of Dhofar Municipality, was patron of the closing ceremony on 13 November.",
+          "The programme included a musical stage show, folk and heritage arts, handicraft and traditional food exhibitions, displays of rural and marine life, paragliding, family and children's activities and training workshops.",
+          "Glomark's work covered three things: the brand identity, the event management and the media production.",
+        ],
+        approach: [
+          "The identity is built from Rakhyut itself. The logo carries five symbols: the frankincense tree, for the wilayat's history as a place where frankincense was gathered and traded; the stepped architecture of its buildings, also a symbol of Dhofar; the sun of the Serb season, which appears when the Khareef mist clears; the waves of its Arabian Sea coast, home of the old port of Rakhyut; and the diamond motifs of local heritage.",
+          "The main colour is a deep maroon taken from the dye of the traditional dress, and the colours and symbols connect the festival to Dhofar's promotional identity. Around the logo we built a mosaic of patterns and icons that carries through to the festival's films.",
+          "We managed the event and produced its media as one team. The films open with the story of Rakhyut and the new identity, then follow the stage shows, traditional arts, exhibitions, sports and the crowds, with views of the coast from the air.",
+        ],
+        linkLabel: "Read the closing coverage",
+        metaTitle: "Rakhyut Serb Festival 2026 — Branding & Events | Glomark Work",
+        metaDescription:
+          "Brand identity, event management and media production by Glomark for the fifth Rakhyut Serb Festival, held from 5 to 13 November 2026 in Dhofar.",
+        galleryTitle: "Festival highlights",
+        brand: {
+          title: "Brand identity",
+          intro:
+            "Pages from the identity we designed for the festival: the key visual, the logo and what its symbols mean.",
+          captions: [
+            "The fifth edition's key visual: portraits from the wilayat set among the identity's patterns and icons.",
+            "The main logo on the festival's maroon.",
+            "What the symbols mean: the frankincense tree, local architecture, the Serb sun, authenticity and the sea waves.",
+            "The logo in its one-colour and full-colour versions.",
+          ],
+        },
+      },
     ],
   },
   blog: {

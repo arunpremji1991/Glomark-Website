@@ -342,6 +342,7 @@ export const CLIENT_SLUGS = [
   "multaqa-al-kitab",
   "dhalkut-festival",
   "muqshin-winter-events",
+  "rakhyut-festival",
 ] as const;
 
 export type ClientSlug = (typeof CLIENT_SLUGS)[number];
@@ -350,11 +351,11 @@ export type ClientSlug = (typeof CLIENT_SLUGS)[number];
 // work first. Add a new client at the top when a case study is published.
 export const FEATURED_CLIENT_SLUGS: ClientSlug[] = [
   "muqshin-winter-events",
+  "rakhyut-festival",
   "dhalkut-festival",
   "grip-burger",
   "multaqa-al-kitab",
   "reventure",
-  "firstexchange",
 ];
 
 // Bump a client's number here whenever its logo file is replaced. It is added
@@ -371,8 +372,8 @@ export const CLIENT_LOGO_VERSION: Partial<Record<ClientSlug, number>> = {
 // application-development) have no matching client yet; omit rather than
 // force an unrelated case study, same principle as CLIENT_GALLERY above.
 export const SERVICE_TO_CLIENTS: Record<ServiceSlug, ClientSlug[]> = {
-  "media-production": ["almoftah", "voice-of-the-season", "do-cafe", "lazurd-cafe", "world-of-continents", "multaqa-al-kitab", "dhalkut-festival", "muqshin-winter-events"],
-  "events-planning": ["voice-of-the-season", "do-events", "multaqa-al-kitab", "muqshin-winter-events"],
+  "media-production": ["almoftah", "voice-of-the-season", "do-cafe", "lazurd-cafe", "world-of-continents", "multaqa-al-kitab", "dhalkut-festival", "muqshin-winter-events", "rakhyut-festival"],
+  "events-planning": ["voice-of-the-season", "do-events", "multaqa-al-kitab", "muqshin-winter-events", "rakhyut-festival"],
   "live-broadcasting": [],
   "digital-marketing": [
     "reventure",
@@ -384,7 +385,7 @@ export const SERVICE_TO_CLIENTS: Record<ServiceSlug, ClientSlug[]> = {
     "alazm-academy",
     "world-of-continents",
   ],
-  branding: ["reventure", "do-chocolate", "ventura", "grip-burger", "dhalkut-festival", "muqshin-winter-events"],
+  branding: ["reventure", "do-chocolate", "ventura", "grip-burger", "dhalkut-festival", "muqshin-winter-events", "rakhyut-festival"],
   "website-development": ["reventure", "do-chocolate", "ventura", "bahjah-orphan-society", "world-of-continents", "grip-burger", "muqshin-winter-events"],
   "social-media-management": ["do-cafe", "ventura", "reventure", "grip-burger", "bahjah-orphan-society"],
   "application-development": [],
@@ -409,6 +410,9 @@ export const CLIENT_LINKS: Record<ClientSlug, string> = {
   "multaqa-al-kitab": "https://www.omannews.gov.om/topics/ar/6/show/466882",
   "dhalkut-festival": "https://www.instagram.com/dhalkut_om/",
   "muqshin-winter-events": "https://supple-orchid-ibis-28.hostingersite.com/",
+  // No official channel found for the festival — link to news coverage.
+  "rakhyut-festival":
+    "https://alyooom.om/45782/%D8%AA%D8%AD%D8%AA-%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A8%D9%84%D8%AF%D9%8A%D8%A9-%D8%B8%D9%81%D8%A7%D8%B1-%D8%A7%D8%AE%D8%AA%D8%AA%D8%A7%D9%85-%D9%81%D8%B9%D8%A7%D9%84%D9%8A/",
 };
 
 // Brand-identity artwork Glomark designed for a client, shown on the work
@@ -441,6 +445,12 @@ export const BRAND_SHOWCASE: Partial<Record<ClientSlug, BrandImage[]>> = {
     { file: "muqshin-reem-horns.webp", kind: "wide" },
     { file: "muqshin-woven.webp", kind: "wide" },
     { file: "muqshin-tiles.webp", kind: "wide" },
+  ],
+  "rakhyut-festival": [
+    { file: "rakhyut-key-visual.webp", kind: "wide" },
+    { file: "rakhyut-logo.webp", kind: "wide" },
+    { file: "rakhyut-symbols.webp", kind: "wide" },
+    { file: "rakhyut-logo-versions.webp", kind: "wide" },
   ],
 };
 
@@ -555,5 +565,16 @@ export const CLIENT_GALLERY: Record<ClientSlug, GalleryItem[]> = {
     { file: "muqshin-winter-events-10.webp", href: "/media/clients/gallery/muqshin-winter-events-10-full.webp", isVideo: false },
     { file: "muqshin-winter-events-11.webp", href: "/media/clients/gallery/muqshin-winter-events-11-full.webp", isVideo: false },
     { file: "muqshin-winter-events-12.webp", href: "/media/clients/gallery/muqshin-winter-events-12-full.webp", isVideo: false },
+  ],
+  // Opening highlights and closing film (self-hosted), then stills from them.
+  "rakhyut-festival": [
+    { file: "rakhyut-festival-1.webp", href: "/media/clients/video/rakhyut-festival-1.mp4", isVideo: true },
+    { file: "rakhyut-festival-2.webp", href: "/media/clients/video/rakhyut-festival-2.mp4", isVideo: true },
+    { file: "rakhyut-festival-3.webp", href: "/media/clients/gallery/rakhyut-festival-3-full.webp", isVideo: false },
+    { file: "rakhyut-festival-4.webp", href: "/media/clients/gallery/rakhyut-festival-4-full.webp", isVideo: false },
+    { file: "rakhyut-festival-5.webp", href: "/media/clients/gallery/rakhyut-festival-5-full.webp", isVideo: false },
+    { file: "rakhyut-festival-6.webp", href: "/media/clients/gallery/rakhyut-festival-6-full.webp", isVideo: false },
+    { file: "rakhyut-festival-7.webp", href: "/media/clients/gallery/rakhyut-festival-7-full.webp", isVideo: false },
+    { file: "rakhyut-festival-8.webp", href: "/media/clients/gallery/rakhyut-festival-8-full.webp", isVideo: false },
   ],
 };
