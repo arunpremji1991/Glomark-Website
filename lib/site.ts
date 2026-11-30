@@ -341,6 +341,7 @@ export const CLIENT_SLUGS = [
   "world-of-continents",
   "multaqa-al-kitab",
   "dhalkut-festival",
+  "muqshin-winter-events",
 ] as const;
 
 export type ClientSlug = (typeof CLIENT_SLUGS)[number];
@@ -348,12 +349,12 @@ export type ClientSlug = (typeof CLIENT_SLUGS)[number];
 // Clients shown in the home page "Stories we helped tell" section, newest
 // work first. Add a new client at the top when a case study is published.
 export const FEATURED_CLIENT_SLUGS: ClientSlug[] = [
+  "muqshin-winter-events",
   "dhalkut-festival",
   "grip-burger",
   "multaqa-al-kitab",
   "reventure",
   "firstexchange",
-  "voice-of-the-season",
 ];
 
 // Bump a client's number here whenever its logo file is replaced. It is added
@@ -370,8 +371,8 @@ export const CLIENT_LOGO_VERSION: Partial<Record<ClientSlug, number>> = {
 // application-development) have no matching client yet; omit rather than
 // force an unrelated case study, same principle as CLIENT_GALLERY above.
 export const SERVICE_TO_CLIENTS: Record<ServiceSlug, ClientSlug[]> = {
-  "media-production": ["almoftah", "voice-of-the-season", "do-cafe", "lazurd-cafe", "world-of-continents", "multaqa-al-kitab", "dhalkut-festival"],
-  "events-planning": ["voice-of-the-season", "do-events", "multaqa-al-kitab"],
+  "media-production": ["almoftah", "voice-of-the-season", "do-cafe", "lazurd-cafe", "world-of-continents", "multaqa-al-kitab", "dhalkut-festival", "muqshin-winter-events"],
+  "events-planning": ["voice-of-the-season", "do-events", "multaqa-al-kitab", "muqshin-winter-events"],
   "live-broadcasting": [],
   "digital-marketing": [
     "reventure",
@@ -383,8 +384,8 @@ export const SERVICE_TO_CLIENTS: Record<ServiceSlug, ClientSlug[]> = {
     "alazm-academy",
     "world-of-continents",
   ],
-  branding: ["reventure", "do-chocolate", "ventura", "grip-burger", "dhalkut-festival"],
-  "website-development": ["reventure", "do-chocolate", "ventura", "bahjah-orphan-society", "world-of-continents", "grip-burger"],
+  branding: ["reventure", "do-chocolate", "ventura", "grip-burger", "dhalkut-festival", "muqshin-winter-events"],
+  "website-development": ["reventure", "do-chocolate", "ventura", "bahjah-orphan-society", "world-of-continents", "grip-burger", "muqshin-winter-events"],
   "social-media-management": ["do-cafe", "ventura", "reventure", "grip-burger", "bahjah-orphan-society"],
   "application-development": [],
 };
@@ -407,6 +408,7 @@ export const CLIENT_LINKS: Record<ClientSlug, string> = {
   // No dedicated social channels or site for this event — link to official coverage.
   "multaqa-al-kitab": "https://www.omannews.gov.om/topics/ar/6/show/466882",
   "dhalkut-festival": "https://www.instagram.com/dhalkut_om/",
+  "muqshin-winter-events": "https://supple-orchid-ibis-28.hostingersite.com/",
 };
 
 // Brand-identity artwork Glomark designed for a client, shown on the work
@@ -432,6 +434,21 @@ export const BRAND_SHOWCASE: Partial<Record<ClientSlug, BrandImage[]>> = {
     { file: "dhalkut-social-tree.webp", kind: "square" },
     { file: "dhalkut-flags.webp", kind: "square" },
   ],
+  "muqshin-winter-events": [
+    { file: "muqshin-cover.webp", kind: "wide" },
+    { file: "muqshin-logo-system.webp", kind: "wide" },
+    { file: "muqshin-reem-eye.webp", kind: "wide" },
+    { file: "muqshin-reem-horns.webp", kind: "wide" },
+    { file: "muqshin-woven.webp", kind: "wide" },
+    { file: "muqshin-tiles.webp", kind: "wide" },
+  ],
+};
+
+// Event or client websites Glomark built, shown on the work page under its own
+// heading. The screenshot lives in /media/clients/brand/ and links to the live
+// site (CLIENT_LINKS). Captions come from the client's `website` copy.
+export const WEBSITE_SHOWCASE: Partial<Record<ClientSlug, string>> = {
+  "muqshin-winter-events": "muqshin-website.webp",
 };
 
 export interface GalleryItem {
@@ -522,5 +539,21 @@ export const CLIENT_GALLERY: Record<ClientSlug, GalleryItem[]> = {
     { file: "dhalkut-festival-1.webp", href: "/media/clients/video/dhalkut-festival-1.mp4", isVideo: true },
     { file: "dhalkut-festival-2.webp", href: "/media/clients/video/dhalkut-festival-2.mp4", isVideo: true },
     { file: "dhalkut-festival-3.webp", href: "/media/clients/gallery/dhalkut-festival-award-full.webp", isVideo: false },
+  ],
+  // Launch film, evening film, heritage tent short and sponsor thank-you reel
+  // (self-hosted), then event posters and photos.
+  "muqshin-winter-events": [
+    { file: "muqshin-winter-events-1.webp", href: "/media/clients/video/muqshin-winter-events-1.mp4", isVideo: true },
+    { file: "muqshin-winter-events-2.webp", href: "/media/clients/video/muqshin-winter-events-2.mp4", isVideo: true },
+    { file: "muqshin-winter-events-3.webp", href: "/media/clients/video/muqshin-winter-events-3.mp4", isVideo: true },
+    { file: "muqshin-winter-events-4.webp", href: "/media/clients/video/muqshin-winter-events-4.mp4", isVideo: true },
+    { file: "muqshin-winter-events-5.webp", href: "/media/clients/gallery/muqshin-winter-events-5-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-6.webp", href: "/media/clients/gallery/muqshin-winter-events-6-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-7.webp", href: "/media/clients/gallery/muqshin-winter-events-7-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-8.webp", href: "/media/clients/gallery/muqshin-winter-events-8-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-9.webp", href: "/media/clients/gallery/muqshin-winter-events-9-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-10.webp", href: "/media/clients/gallery/muqshin-winter-events-10-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-11.webp", href: "/media/clients/gallery/muqshin-winter-events-11-full.webp", isVideo: false },
+    { file: "muqshin-winter-events-12.webp", href: "/media/clients/gallery/muqshin-winter-events-12-full.webp", isVideo: false },
   ],
 };

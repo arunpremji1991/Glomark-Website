@@ -55,6 +55,12 @@ export interface ClientCase {
     intro: string;
     captions: string[];
   };
+  // Optional website showcase (see WEBSITE_SHOWCASE in lib/site.ts).
+  website?: {
+    title: string;
+    intro: string;
+    caption: string;
+  };
 }
 
 export interface BlogPost {

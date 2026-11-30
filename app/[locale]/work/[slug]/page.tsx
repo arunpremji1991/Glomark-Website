@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { locales, isLocale, getDictionary } from "@/lib/i18n";
-import { CLIENT_SLUGS, CLIENT_LINKS, CLIENT_GALLERY, BRAND_SHOWCASE } from "@/lib/site";
+import { CLIENT_SLUGS, CLIENT_LINKS, CLIENT_GALLERY, BRAND_SHOWCASE, WEBSITE_SHOWCASE } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { LocaleLink } from "@/components/LocaleLink";
@@ -59,6 +60,7 @@ export default async function ClientCasePage({
   const href = CLIENT_LINKS[client.slug];
   const gallery = CLIENT_GALLERY[client.slug];
   const brandImages = BRAND_SHOWCASE[client.slug];
+  const websiteImage = WEBSITE_SHOWCASE[client.slug];
 
   return (
     <>
@@ -148,6 +150,36 @@ export default async function ClientCasePage({
                 clientName={client.name}
               />
             </div>
+          </Reveal>
+        ) : null}
+
+        {websiteImage && client.website ? (
+          <Reveal delay={0.1} className="mt-20">
+            <h2 className="eyebrow">{client.website.title}</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-cream/75 pretty">
+              {client.website.intro}
+            </p>
+            <figure className="mt-8">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={client.linkLabel}
+                className="block overflow-hidden rounded-xl bg-indigo-deep/60"
+              >
+                <Image
+                  src={`/media/clients/brand/${websiteImage}`}
+                  alt={`${client.name} — ${client.website.caption}`}
+                  width={1800}
+                  height={1012}
+                  sizes="(min-width: 1024px) 90vw, 100vw"
+                  className="h-auto w-full transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </a>
+              <figcaption className="mt-3 text-[0.9rem] leading-relaxed text-cream/60">
+                {client.website.caption}
+              </figcaption>
+            </figure>
           </Reveal>
         ) : null}
 

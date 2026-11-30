@@ -993,6 +993,48 @@ const en: Dictionary = {
           ],
         },
       },
+      {
+        slug: "muqshin-winter-events",
+        name: "Muqshin Winter Events 2026",
+        tagline: "Five days of desert heritage in the Wilayat of Muqshin, Dhofar — branded, coordinated, filmed and brought online by Glomark.",
+        services: ["Branding", "Events Planning", "Media Production", "Website Development"],
+        summary:
+          "Brand identity, event coordination, media production and the event website for the Muqshin Winter Events 2026 in Dhofar.",
+        scope: [
+          "The Muqshin Winter Events 2026 (فعاليات مقشن الشتوية) ran for five days, from 24 to 28 November, in the Wilayat of Muqshin, Dhofar, as part of the Dhofar Winter season. The Office of the Wali of Muqshin organised the events in cooperation with Dhofar Municipality. His Highness Sayyid Marwan bin Turki Al Said, Governor of Dhofar, launched them electronically, and the closing ceremony on 28 November was held under the patronage of His Excellency Sheikh Ahmed bin Muslim bin Suhail Jaddad Al Kathiri, Governor of Al Wusta.",
+          "The programme brought together camel caravans, traditional arts and games, heritage voices, and poetry and singing evenings at the heritage quarter, with red sand climbing and an autocross challenge organised by Dhofar Motorsport Club in Al Mashash.",
+          "Glomark was the marketing and media partner. Our work covered four things: the brand identity, the media production, the event website and the overall event coordination.",
+        ],
+        approach: [
+          "The identity starts from the place. In the logo, the eye of the reem gazelle sits inside the Arabic letter meem and its horns shape the letter noon, while the dots come from the diamonds of woven textiles. The colours are the gold of the sands, the violet of dusk and the red of Sadu weaving. Around the logo we built a family of tiles: camels, palms, the coffee pot, the campfire and the tent.",
+          "We carried that look through everything people saw: the launch film, the posters for the evenings and motorsport challenges, the programme graphics, short films from the heritage quarter and a thank-you reel for the sponsors.",
+          "Because one team handled the identity, the content, the website and the event coordination, the five days could run to one plan and look like one event, on a phone screen and on the ground.",
+        ],
+        linkLabel: "Visit the event website",
+        metaTitle: "Muqshin Winter Events 2026 — Brand, Media & Website | Glomark Work",
+        metaDescription:
+          "Glomark was marketing and media partner for the Muqshin Winter Events 2026 in Dhofar: brand identity, event coordination, media production and the website.",
+        galleryTitle: "Films, posters and photos",
+        brand: {
+          title: "Brand identity",
+          intro:
+            "The logo, the stories inside its letters, and the visual system around it.",
+          captions: [
+            "The logo and event dates over the dunes, from the launch film.",
+            "The logo in its colour versions.",
+            "The eye of the reem gazelle inside the letter meem.",
+            "The reem's horns in the shape of the letter noon.",
+            "The logo as a weave, as shown in the launch film.",
+            "Illustrated tiles: camels, palms, the coffee pot, the campfire, the tent and the reem.",
+          ],
+        },
+        website: {
+          title: "Event website",
+          intro:
+            "We designed and developed an Arabic one-page website for the event, with the day-by-day programme, the featured evenings with their poets and performers, the motorsport challenges with prizes and a contact number, the story of the season, films, and the sponsors and partners.",
+          caption: "The event website on desktop and phone. Select the image to visit it.",
+        },
+      },
     ],
   },
   blog: {
